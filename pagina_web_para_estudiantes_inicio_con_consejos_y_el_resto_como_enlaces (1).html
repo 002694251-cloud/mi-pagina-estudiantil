@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Estudia Mejor — Inicio</title>
+  <meta name="description" content="Página de inicio con consejos para mejorar como estudiante. Otras secciones son enlaces a páginas externas." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0f172a;    /* slate-900 */
+      --card: #111827;  /* gray-900 */
+      --muted: #94a3b8; /* slate-400 */
+      --text: #e5e7eb;  /* gray-200 */
+      --brand: #22d3ee; /* cyan-400 */
+      --brand-2: #a78bfa; /* violet-400 */
+      --ring: rgba(34,211,238,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;
+      background: radial-gradient(1200px 800px at 10% 0%, rgba(167,139,250,.2), transparent 60%),
+                  radial-gradient(1000px 700px at 90% 10%, rgba(34,211,238,.18), transparent 60%),
+                  var(--bg);
+      color:var(--text);
+    }
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+    header{
+      position:sticky; top:0; z-index:10; backdrop-filter: blur(10px);
+      background: linear-gradient(180deg, rgba(15,23,42,.75), rgba(15,23,42,.35) 60%, transparent);
+      border-bottom:1px solid rgba(148,163,184,.15);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 0;
+    }
+    .brand{display:flex;gap:12px;align-items:center;font-weight:700;letter-spacing:.3px}
+    .logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--brand-2));
+      box-shadow:0 10px 25px rgba(34,211,238,.25), inset 0 0 20px rgba(255,255,255,.12)}
+    .menu{display:flex;gap:10px;flex-wrap:wrap}
+    .menu a{padding:10px 14px;border-radius:12px;border:1px solid rgba(148,163,184,.15);
+      background:rgba(17,24,39,.65); color:var(--text); font-weight:600; font-size:.95rem;
+      transition:.2s transform, .2s border-color, .2s background;
+    }
+    .menu a:hover{transform:translateY(-1px); border-color: rgba(167,139,250,.45);}
+
+    .hero{display:grid; grid-template-columns: 1.2fr .8fr; gap:28px; padding:36px 0 10px}
+    .hero-card{
+      border:1px solid rgba(148,163,184,.15); background:linear-gradient(180deg, rgba(17,24,39,.9), rgba(17,24,39,.6));
+      border-radius:24px; padding:26px; box-shadow: 0 20px 50px rgba(2,6,23,.45);
+    }
+    .hero h1{font-size:clamp(1.8rem, 3.5vw, 3rem); line-height:1.1; margin:0 0 10px}
+    .subtitle{color:var(--muted); font-weight:500; margin-top:0}
+
+    .tips{display:grid; gap:14px; margin-top:18px}
+    .tip{
+      display:grid; grid-template-columns: 44px 1fr; gap:14px; align-items:center;
+      border:1px solid rgba(148,163,184,.15); background:linear-gradient(180deg, rgba(17,24,39,.85), rgba(17,24,39,.55));
+      border-radius:18px; padding:14px 16px; transition:.2s border-color, .2s transform;
+    }
+    .tip:hover{transform: translateY(-1px); border-color: rgba(34,211,238,.45)}
+    .tip .icon{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;
+      background: radial-gradient(60% 100% at 30% 5%, rgba(255,255,255,.16), transparent 60%), linear-gradient(135deg, var(--brand), var(--brand-2));
+      box-shadow: 0 10px 25px rgba(167,139,250,.28);
+      font-weight:800; font-size:1.1rem; color:#0b1220;
+    }
+    .tip h3{margin:0;font-size:1.02rem}
+    .tip p{margin:.2rem 0 0; color:var(--muted)}
+
+    .links-card{display:grid; gap:12px}
+    .ext-link{
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      border:1px solid rgba(148,163,184,.15); border-radius:16px; padding:14px 16px;
+      background:rgba(2,6,23,.5); transition:.2s border-color, .2s transform;
+    }
+    .ext-link:hover{transform: translateY(-1px); border-color: rgba(34,211,238,.45)}
+    .ext-link small{color:var(--muted)}
+    .ext-link .go{font-weight:700}
+
+    .footer{margin:36px 0 20px; color:var(--muted); font-size:.95rem}
+
+    @media (max-width: 900px){
+      .hero{grid-template-columns: 1fr}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <span>Estudia<span style="color:var(--brand)">Mejor</span></span>
+      </div>
+      <!-- Las demás secciones SON SÓLO ENLACES -->
+      <nav class="menu" aria-label="Secciones externas">
+        <a href="https://ejemplo.com/recursos" target="_blank" rel="noopener">Recursos</a>
+        <a href="https://ejemplo.com/tecnicas" target="_blank" rel="noopener">Técnicas</a>
+        <a href="https://ejemplo.com/planificador" target="_blank" rel="noopener">Planificador</a>
+        <a href="https://ejemplo.com/contacto" target="_blank" rel="noopener">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <!-- INICIO: Consejos principales -->
+      <article class="hero-card">
+        <h1>Inicio · Consejos para mejorar como estudiante</h1>
+        <p class="subtitle">Empieza por pequeños hábitos con gran impacto. Aquí tienes ideas prácticas para aplicar hoy.</p>
+        <div class="tips">
+          <div class="tip">
+            <div class="icon">1</div>
+            <div>
+              <h3>Estudia en bloques de 25–50 minutos</h3>
+              <p>Usa Pomodoro y descansa 5–10 min entre bloques. Mantiene la concentración y evita el agotamiento.</p>
+            </div>
+          </div>
+          <div class="tip">
+            <div class="icon">2</div>
+            <div>
+              <h3>Primero entiende, luego memoriza</h3>
+              <p>Resume con tus palabras y enseña el tema a alguien más (técnica Feynman) para detectar vacíos.</p>
+            </div>
+          </div>
+          <div class="tip">
+            <div class="icon">3</div>
+            <div>
+              <h3>Repasa de forma espaciada</h3>
+              <p>Vuelve al contenido en días alternos. La repetición espaciada consolida la memoria a largo plazo.</p>
+            </div>
+          </div>
+          <div class="tip">
+            <div class="icon">4</div>
+            <div>
+              <h3>Practica recuperación activa</h3>
+              <p>Haz preguntas tipo examen y tarjetas (flashcards) sin ver apuntes para reforzar el recuerdo.</p>
+            </div>
+          </div>
+          <div class="tip">
+            <div class="icon">5</div>
+            <div>
+              <h3>Cuida el entorno</h3>
+              <p>Luz adecuada, móvil lejos y escritorio limpio. El entorno reduce distracciones y mejora el enfoque.</p>
+            </div>
+          </div>
+          <div class="tip">
+            <div class="icon">6</div>
+            <div>
+              <h3>Plan semanal realista</h3>
+              <p>Prioriza por dificultad e impacto. Deja espacio para imprevistos y descanso.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- LADO DERECHO: Sólo enlaces a otras páginas -->
+      <aside class="hero-card links-card" aria-label="Más contenido (enlaces)">
+        <h2 style="margin:0 0 4px">Más contenido (enlaces)</h2>
+        <a class="ext-link" href="https://ejemplo.com/guia-examenes" target="_blank" rel="noopener">
+          <div>
+            <strong>Guía express para exámenes</strong><br>
+            <small>Checklist y trucos antes, durante y después.</small>
+          </div>
+          <span class="go">Ir →</span>
+        </a>
+        <a class="ext-link" href="https://ejemplo.com/plantillas" target="_blank" rel="noopener">
+          <div>
+            <strong>Plantillas de apuntes</strong><br>
+            <small>Cornell, mapas mentales y resúmenes.</small>
+          </div>
+          <span class="go">Ir →</span>
+        </a>
+        <a class="ext-link" href="https://ejemplo.com/apps" target="_blank" rel="noopener">
+          <div>
+            <strong>Apps recomendadas</strong><br>
+            <small>Flashcards, gestores de tiempo y bloqueadores.</small>
+          </div>
+          <span class="go">Ir →</span>
+        </a>
+        <a class="ext-link" href="https://ejemplo.com/biblioteca" target="_blank" rel="noopener">
+          <div>
+            <strong>Biblioteca y recursos</strong><br>
+            <small>PDFs, libros y cursos gratuitos.</small>
+          </div>
+          <span class="go">Ir →</span>
+        </a>
+      </aside>
+    </section>
+
+    <p class="footer">© <span id="y"></span> EstudiaMejor. Inicio con consejos. El resto del contenido es externo y se abre como enlaces.</p>
+  </main>
+
+  <script>
+    // Año dinámico
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
